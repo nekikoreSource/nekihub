@@ -52,6 +52,8 @@ escape.Position = UDim2.new(.1, 0, 0.6, 0)
 escape.MouseButton1Click:Connect(function(a)
     local previous = Player.Character.HumanoidRootPart.Position
     Player.Character:PivotTo(CFrame.new(828.2517700195312, 107.58727264404297, 2656.27197265625))
+    task.wait(0.1)
+    Player.Character:PivotTo(CFrame.new(previous))
 end)
 local escapebtntext = Instance.new('TextLabel')
 escapebtntext.Text = 'escape'
@@ -65,7 +67,7 @@ getAK47.Image = getcustomasset('nekihub/PrisonLife/ButtonTemplate')
 getAK47.Position = UDim2.new(.1, 0, 0.8, 0)
 getAK47.MouseButton1Click:Connect(function(a)
     local previous = Player.Character.HumanoidRootPart.Position
-    Player.Character:PivotTo(CFrame.new(-931.7460327148438, 90.42830657958984, 2039.181396484375))
+    Player.Character:PivotTo(CFrame.new(-931.7460327148438, 92.42830657958984, 2039.181396484375))
     task.wait(0.1)
     Player.Character:PivotTo(CFrame.new(previous))
 
