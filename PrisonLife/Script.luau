@@ -1,3 +1,4 @@
+-- copyright 2026. nekikoreSource. All rights reserved
 local Players = game:GetService('Players')
 local Player = Players.LocalPlayer
 local char = Player.Character
