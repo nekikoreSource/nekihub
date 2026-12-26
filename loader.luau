@@ -29,4 +29,4 @@ if gamename == 'Prison Life' then
 end
 if gamename == 'Forsaken' then
     N.SendNotification(1, 0, 0, 0, 5, 'made by nekikore!', 'loading nekihub for Forsaken!')
-    loadstring(game:HttpGet())
+    loadstring(game:HttpGet('https://raw.githubusercontent.com/nekikoreSource/nekihub/refs/heads/main/forsaken/script.luau'))()
