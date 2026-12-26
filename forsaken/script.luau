@@ -1,3 +1,4 @@
+-- Copyright 2026. nekikoreSource. All rights resolved
 local Players = game:GetService("Players")
 local CoreGui = game:GetService("CoreGui")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
