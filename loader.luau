@@ -20,7 +20,13 @@ end
 if game.PlaceId == 155615604 then
     gamename = 'Prison Life'
 end
+if game.PlaceId == 18687417158
+    gamename = 'Forsaken'
+end
 if gamename == 'Prison Life' then
     N.SendNotification(1, 0, 0, 0, 5, 'Made by nekikore!', 'Loading nekihub for PrisonLife')
     loadstring(game:HttpGet('https://raw.githubusercontent.com/nekikoreSource/nekihub/refs/heads/main/PrisonLife/Script.luau'))()
 end
+if gamename == 'Forsaken' then
+    N.SendNotification(1, 0, 0, 0, 5, 'made by nekikore!', 'loading nekihub for Forsaken!')
+    loadstring(game:HttpGet())
