@@ -1,1 +1,1 @@
-THIS SCRIPT ON forsaken IS NOT DONE, AND HAS NOT MANY THINGS.
+added MinStamina textbox to change MinStamina.
