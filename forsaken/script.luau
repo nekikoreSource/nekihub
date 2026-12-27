@@ -1,4 +1,4 @@
--- Copyright 2026. nekikoreSource. All rights resolved
+--!nolint OptionalValue
 local Players = game:GetService("Players")
 local CoreGui = game:GetService("CoreGui")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -30,6 +30,13 @@ end
 local btnData = game:HttpGet(host .. repo .. "ButtonTemplate.png?raw=true")
 writefile(btnPath, btnData)
 
+local entryPath = 'nekihub/forsaken/Entry.png'
+if isfile(entryPath) then
+    delfile(entryPath)
+end
+local entryData = game:HttpGet(host .. repo .. "Entry.png?raw=true")
+writefile(entryPath, entryData)
+
 task.wait(0.2)
 
 local gui = Instance.new('ScreenGui')
@@ -55,7 +62,7 @@ local drag = Instance.new('UIDragDetector')
 drag.Parent = Frame
 
 local infstam = Instance.new('ImageButton')
-infstam.Size = UDim2.new(0, 194, 0, 51)
+infstam.Size = UDim2.new(0, 100, 0, 25)
 if isfile(btnPath) and #readfile(btnPath) > 100 then
     infstam.Image = getcustomasset(btnPath)
 end
@@ -84,3 +91,49 @@ infstam.MouseButton1Click:Connect(function()
     SprintingModule.StaminaLossDisabled = on
     T.Text = on and 'on' or 'off'
 end)
+
+local WSinput = Instance.new('ImageLabel')
+if isfile(entryPath) and #readfile(entryPath) > 100 then
+    WSinput.Image = getcustomasset(entryPath)
+end
+WSinput.Size = UDim2.new(0, 120, 0, 30)
+WSinput.Position = UDim2.new(0.05, 0, 0.3, 0)
+WSinput.BackgroundColor3 = Color3.new(0, 0, 0)
+WSinput.BackgroundTransparency = 0
+WSinput.ZIndex = 2
+WSinput.Parent = Frame
+
+local WSTI = Instance.new('TextBox')
+WSTI.Parent = WSinput
+WSTI.Size = UDim2.new(1, 0, 0.72, 0)
+WSTI.Position = UDim2.new(0, 0, 0, 0)
+WSTI.BackgroundTransparency = 1
+WSTI.TextColor3 = Color3.new(0, 0, 0)
+WSTI.Text = ''
+WSTI.ZIndex = 3
+
+local WST = Instance.new('ImageButton')
+if isfile(btnPath) and #readfile(btnPath) > 100 then
+    WST.Image = getcustomasset(btnPath)
+end
+WST.Size = UDim2.new(0.25, 0, 0.1, 0)
+WST.Position = UDim2.new(0.5, 0, 0.3, 0)
+WST.BackgroundColor3 = Color3.new(0, 0, 0)
+WST.BackgroundTransparency = 0
+WST.ZIndex = 2
+WST.Parent = Frame
+WST.MouseButton1Click:Connect(function()
+    local SPEED = tonumber(WSTI.Text)
+    if SPEED then
+        SprintingModule.MinStamina = SPEED
+        print("clicked, set to", SPEED)
+    end
+end)
+
+local WSTT = Instance.new('TextLabel')
+WSTT.Parent = WST
+WSTT.Size = UDim2.new(1, 0, 1, 0)
+WSTT.Text = '<- Set MinStamina'
+WSTT.BackgroundTransparency = 1
+WSTT.TextColor3 = Color3.new(0, 0, 1)
+WSTT.ZIndex = 3
